@@ -398,10 +398,17 @@ table.tbl tr:hover td{background:#fffdf4}
    clean plain centre; the hero text sits on the centre — see FRAME_IMG) --- */
 .wv-imgframe{position:absolute;inset:0;z-index:0;pointer-events:none}
 .wv-imgframe img{width:100%;height:100%;object-fit:fill;display:block}
-.imgframed .inv-hero{padding:15% 13% 11%}
-.imgframed .inv-hero>*{position:relative;z-index:1}
-.imgframed .pp-in{position:relative;padding:14% 12% 10%}
-.imgframed .pp-in>*{position:relative;z-index:1}
+/* The frame layer is itself a hero child, so the generic "lift children"
+   rules below must NOT touch it — without these higher-specificity rules
+   the lift rule (0,2,0) beats .wv-imgframe (0,1,0) and the layer falls
+   back into normal flow, pushing the names below the artwork. */
+.imgframed .inv-hero>.wv-imgframe,.imgframed .pp-in>.wv-imgframe{position:absolute;inset:0;z-index:0}
+.imgframed .inv-hero>*:not(.wv-imgframe),.imgframed .pp-in>*:not(.wv-imgframe){position:relative;z-index:2}
+.imgframed .inv-hero{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:17% 16% 14%;min-height:min(132vw,600px)}
+.imgframed .inv-hero .countdown{margin:16px 0 2px;align-self:center}
+.imgframed .inv-names,.imgframed .inv-sub,.imgframed .inv-msg,.imgframed .om{text-shadow:0 1px 0 rgba(255,253,247,.92),0 0 16px rgba(255,253,247,.6)}
+.imgframed .pp-in{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16% 15% 12%;min-height:368px}
+.imgframed .pp-names,.imgframed .pp-sub{text-shadow:0 1px 0 rgba(255,253,247,.92),0 0 10px rgba(255,253,247,.6)}
 .wv-framefx.plainfx{border:2px solid var(--wv-a,#d4af37)}
 .fpick-screen .fpick-frameimg{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block}
 .fpick-screen.has-frameimg .fpick-names{position:relative;z-index:1;margin-top:38px;text-shadow:0 1px 0 #fffdf7}
@@ -1643,6 +1650,11 @@ table.tbl tr:hover td{background:#fffdf4}
     el.style.setProperty('--wv-a', c.accent); el.style.setProperty('--wv-al', c.accentLight);
   }
   function clearThemeArt(scope){
+    /* If a realistic frame pulled the public countdown inside the hero,
+       put it back as the hero's next sibling before anything is removed. */
+    var heroEl = scope ? $('.inv-hero', scope) : null;
+    var cdIn = heroEl ? $('.countdown', heroEl) : null;
+    if (cdIn && heroEl.parentNode) { heroEl.parentNode.insertBefore(cdIn, heroEl.nextSibling); cdIn.classList.remove('wv-cd-in'); }
     $$('.wv-framefx, .wv-orn, .hero3d, .wv-imgframe', scope).forEach(function(n){ if (n.parentNode) n.parentNode.removeChild(n); });
     if (scope && scope.classList) scope.classList.remove('imgframed');
   }
@@ -1671,6 +1683,14 @@ table.tbl tr:hover td{background:#fffdf4}
           imf.innerHTML = '<img src="' + isrc.getAttribute('src') + '" alt="">';
           hhero.insertBefore(imf, hhero.firstChild);
           scope.classList.add('imgframed');
+          /* Public page: the countdown normally sits below the hero —
+             pull it inside so names, date and countdown all sit on the
+             frame artwork's clean centre. (clearThemeArt restores it.)
+             The phone preview's countdown is already inside .pp-in. */
+          if (hhero.classList.contains('inv-hero')) {
+            var cdMove = $('.countdown', scope);
+            if (cdMove && cdMove.parentNode !== hhero) { hhero.appendChild(cdMove); cdMove.classList.add('wv-cd-in'); }
+          }
         }
         return;
       }
