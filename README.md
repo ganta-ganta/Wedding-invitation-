@@ -516,8 +516,26 @@ re-publish the rules from `firestore.rules` so both are accepted.)
 Every couple can restyle their invitation in **Dashboard → Edit wedding →
 🎨 Frame & Colours**:
 
-- **16 pre-designed premium frames** (plus *Classic — No Frame*), in
-  three picker groups:
+- **22 pre-designed premium frames** (plus *Classic — No Frame*), in
+  four picker groups:
+  - **📸 Realistic Frames** — six **photorealistic frame artworks**,
+    generated to look like real premium printed invitation cards
+    (gold foil, velvet, silk zari and fresh-flower textures). Each
+    artwork is a full frame with a **clean, plain centre**: choosing one
+    places the artwork behind the invitation hero, so the couple's
+    names, date and countdown sit on the clean centre — exactly like
+    text printed on the real card. The chosen palette still drives the
+    headings, countdown, buttons and accents around it, and a thin
+    accent page border in the palette colour frames the page.
+    **Real Gold Temple Arch** (embossed gold gopuram arch, temple bells
+    & mango-leaf toranam on ivory), **Real Maroon Velvet** (deep maroon
+    velvet border, antique-gold baroque filigree), **Real Marigold &
+    Jasmine** (fresh marigold & jasmine garlands with mango leaves),
+    **Real Peacock Royal** (peacock feathers on deep teal & gold),
+    **Real Ivory Roses** (ivory & blush roses with gold-leaf sprigs) and
+    **Real Royal Red Zari** (crimson silk-zari border, gold paisleys).
+    The artworks are embedded in the page (WebP, ~60–80 KB each), so
+    they work offline from the single file just like the Divine art.
   - **Premium Frames** — **Royal Gold Arch** (double gold page frame,
     scroll corners, palace-arch crest), **Floral Arch** (marigold &
     jasmine corners, flower-garland crest), **Temple Gopuram** (gopuram
@@ -565,8 +583,10 @@ Every couple can restyle their invitation in **Dashboard → Edit wedding →
 - On the **public invitation** (`#w/<slug>`) the saved frame + colours
   apply to the whole page: the fixed page frame with corner ornaments,
   the hero crest, and the palette driving headings, countdown, buttons,
-  event cards and the venue box (via CSS variables — the frames are
-  pure CSS/SVG, so they stay light on a phone).
+  event cards and the venue box (via CSS variables — the CSS/SVG frames
+  stay light on a phone). For a **Realistic** frame the hero itself is
+  framed by the artwork image (names & details over its clean centre)
+  and the palette colours everything around it.
 - **Storage:** one optional field on the wedding document —
   `theme: { frameId, paletteId, customPrimary, customAccent }`
   (`customPrimary`/`customAccent` are only set when `paletteId` is
@@ -829,6 +849,14 @@ this list before sharing the site publicly:
     crest. Save and open the public page — the same artwork and frame
     must surround the invitation. Repeat with **Shiva Kalyanam** and
     **Ganapati Vinayaka** if you like; each has its own artwork.
+10d. Realistic frames: in the editor, the frame picker's first group is
+    *📸 Realistic Frames* and each card shows the actual frame photo.
+    Pick **Real Gold Temple Arch**: the phone preview must show the
+    gold temple-arch artwork with your names printed on its clean
+    centre. Save and open the public page — the hero must sit inside
+    the same realistic frame, with your palette colouring the headings
+    and countdown. Try **Real Marigold & Jasmine** and **Real Peacock
+    Royal** the same way.
 
 ## Notes
 
